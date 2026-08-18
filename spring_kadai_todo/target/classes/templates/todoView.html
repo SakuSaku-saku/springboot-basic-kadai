@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToDoリスト</title>
+<style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+</style>
+</head>
+<body>
+	<h2>ToDoリスト</h2>
+	
+	 <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>タイトル</th>
+                <th>優先度</th>
+                <th>ステータス</th>
+            </tr>
+        </thead>
+        <tbody>
+          
+            <tr th:each="todo : ${todoList}">
+                <td th:text="${todo.id}">1</td>
+                <td th:text="${todo.title}">売上レポートの作成</td>
+                <td th:text="${todo.priority}">高</td>
+                <td th:text="${todo.status}">着手中</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
