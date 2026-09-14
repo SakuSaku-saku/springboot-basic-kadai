@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>
+		.error {
+			color: red;
+			font-weight: bold;
+		}
+	</style>
+    <title>お問い合わせフォーム</title>
+</head>
+<body>
+
+<h1>お問い合わせフォーム</h1>
+
+<form th:action="@{/contact/confirm}" method="post" th:object="${contactForm}">
+
+
+    <div>
+        <label>お名前：</label>
+        <input type="text" th:field="*{name}">
+       
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></div>
+    </div>
+
+   
+    <div>
+        <label>メールアドレス：</label>
+        <input type="text" th:field="*{email}">
+        
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></div>
+    </div>
+
+  
+    <div>
+        <label>お問い合わせ内容：</label>
+        <textarea cols="30" rows="10" th:field="*{message}"></textarea>
+        
+        <div th:if="${#fields.hasErrors('message')}" th:errors="*{message}" class="error"></div>
+    </div>
+
+    <button type="submit">確認画面へ</button>
+
+</form>
+
+</body>
+</html>
